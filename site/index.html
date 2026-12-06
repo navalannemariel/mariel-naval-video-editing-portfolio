@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mariel Naval — Video Editor Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md sticky-top site-nav">
+  <div class="container-xl px-3 px-md-5">
+    <a class="navbar-brand d" href="#">Mariel Naval</a>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <ul class="navbar-nav flex-row gap-3 d-none d-md-flex small">
+        <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+        <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#exp">Experience</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle light or dark mode"><span id="themeKnob">☀</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container-xl px-3 px-md-5">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <p class="eyebrow">Video editor · short-form · talking head &amp; UGC · ads</p>
+  <h1 class="d display-2 mt-3">Edits that hold attention, <em>and adapt</em> to your brand.</h1>
+  <p class="lead-soft mt-4">I turn raw footage into videos that hold attention and sell: precise cuts with the dead air removed, clear captions, clean synced sound, close attention to detail, tight pacing and a story that leads to the sale. I also use AI tools like Higgsfield, Kling, Suno and ElevenLabs when a project calls for them.</p>
+  <a href="#work" class="btn btn-ink rounded-pill px-4 py-2 mt-4">See my work ↓</a>
+</header>
+
+<section id="work" class="container-xl px-3 px-md-5 pb-5">
+  <h2 class="d h3 mb-2">A few of my sample videos</h2>
+  <p class="muted mb-4 col-md-8 p-0">These are just some samples of my work. Each one shows what clients hire an editor for: precise cuts, no dead air, readable captions, sound that stays in sync, attention to detail, strong pacing and storytelling that sells.</p>
+  <div id="filters" class="d-flex flex-wrap gap-2 mb-4"></div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel monitor-wrap">
+        <div id="monitor" class="monitor">
+          <video id="realVideo" class="d-none" controls playsinline preload="metadata"></video>
+          <iframe id="embedVideo" class="d-none" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video player"></iframe>
+          <button id="playBtn" class="play-btn" aria-label="Play or pause">▶</button>
+          <span id="timecode" class="timecode"></span>
+          <div id="progress" class="progress-line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <span id="clipBadge" class="badge-soft"></span>
+          <h2 id="clipTitle" class="d h3 mt-4"></h2>
+          <p id="clipNote" class="muted mt-2"></p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-4 muted small">
+          <span id="clipMeta"></span>
+          <span class="d-flex gap-2">
+            <button id="prevBtn" class="round-btn">←</button>
+            <button id="nextBtn" class="round-btn">→</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="muted small mt-4 mb-2">Timeline · click a clip</p>
+  <div class="panel timeline p-2">
+    <div id="clips" class="d-flex gap-2"></div>
+    <div id="playhead" class="playhead"></div>
+  </div>
+</section>
+
+<section id="process" class="container-xl px-3 px-md-5 section">
+  <h2 class="d display-6">How I work</h2>
+  <p class="muted mb-4 col-md-7 p-0">From raw footage to final delivery. Tap a step.</p>
+  <div id="steps" class="d-flex flex-wrap gap-2 mb-3"></div>
+  <div class="panel p-4 col-md-8"><h3 id="stepTitle" class="d h4"></h3><p id="stepText" class="muted mb-0 mt-2"></p></div>
+</section>
+
+<section id="skills" class="container-xl px-3 px-md-5 section">
+  <h2 class="d display-6 mb-4">Skills &amp; tools</h2>
+  <div id="skillList" class="row g-4"></div>
+  <div id="toolList" class="d-flex flex-wrap gap-2 mt-5"></div>
+  <h3 class="d h4 mt-5 mb-3">Adaptable by nature · pick a style</h3>
+  <div id="modes" class="d-flex flex-wrap gap-2 mb-3"></div>
+  <p id="modeText" class="muted col-md-7 p-0"></p>
+</section>
+
+<section id="exp" class="container-xl px-3 px-md-5 section">
+  <h2 class="d display-6 mb-4">Experience</h2>
+  <div id="expList"></div>
+  <h3 class="d h4 mt-5 mb-2">Education</h3>
+  <div id="eduList"></div>
+</section>
+
+<section id="contact" class="contact container-xl">
+  <p class="small opacity-75">Have a project in mind?</p>
+  <h2 class="d display-4">Let's make something <em>worth watching.</em></h2>
+  <p class="small opacity-75 mt-3 mb-0">Taytay, Rizal, Philippines</p>
+  <div class="d-flex flex-wrap gap-3 mt-4">
+    <a id="gmailBtn" target="_blank" rel="noopener" class="btn btn-light rounded-pill px-4 py-2">✉ Email me on Gmail</a>
+    <button id="copyBtn" class="btn btn-outline-light rounded-pill px-4 py-2">mariel.04naval@gmail.com</button>
+  </div>
+</section>
+
+<footer class="text-center muted small py-4">© <span id="yr"></span> Mariel Naval</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
